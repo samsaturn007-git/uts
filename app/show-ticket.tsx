@@ -1,6 +1,6 @@
 import React from "react";
 import { useRouter } from "expo-router";
-import UTSTicketUI from "./components/uts/UTSTicketUI";
+import UTSTicketUI from "./components/uts/UTSTicketUI.native";
 import { mockRootProps } from "../ticketMockData";
 
 export default function ShowTicketRoute() {

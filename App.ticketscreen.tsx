@@ -1,23 +1,24 @@
 import React from 'react';
-import TicketScreen from './app/ticket';
+import UTSTicketUI from './app/components/uts/UTSTicketUI.native';
 import { mockRootProps } from './ticketMockData';
 
-export default function App() {
+export default function TicketScreenPreview() {
   const handleBack = () => {
-    console.log('Navigate back to home screen');
+    console.log('Back button pressed');
   };
 
   const handleDownload = () => {
-    console.log('Download ticket functionality');
+    console.log('Download ticket');
   };
 
   const handleShare = () => {
-    console.log('Share ticket functionality');
+    console.log('Share ticket');
   };
 
   return (
-    <TicketScreen 
-      {...mockRootProps}
+    <UTSTicketUI
+      ticket={mockRootProps.ticket}
+      qrData={mockRootProps.qrData}
       onBack={handleBack}
       onDownload={handleDownload}
       onShare={handleShare}

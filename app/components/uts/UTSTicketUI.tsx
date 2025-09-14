@@ -6,142 +6,132 @@ import {
   Typography,
   Box,
   Paper,
-  Chip,
-  Button,
-  Stack,
   Divider,
-  Avatar,
 } from "@mui/material";
 import ArrowBackIosNewOutlinedIcon from "@mui/icons-material/ArrowBackIosNewOutlined";
-import QrCode2OutlinedIcon from "@mui/icons-material/QrCode2Outlined";
 import { TicketScreenProps } from "../../../src/types/ticket";
-import { formatDate, formatTime, formatCurrency } from "../../../src/utils/formatters";
+import TicketHeader from "./TicketHeader";
+import StationInfo from "./StationInfo";
+import PassengerClassInfo from "./PassengerClassInfo";
+import TicketDetails from "./TicketDetails";
+import TicketFooter from "./TicketFooter";
+import TicketActions from "./TicketActions";
 
 export default function UTSTicketUI({ ticket, qrData, onBack }: TicketScreenProps) {
   const bookingDate = new Date(ticket.bookingDate);
   const journeyDate = new Date(ticket.date);
-  const depTime = new Date(ticket.departureTime);
 
   return (
     <Box sx={{ minHeight: "100vh", backgroundColor: "#f5f5f5" }}>
-      {/* Header like the real app */}
-      <AppBar position="static" elevation={1} sx={{ backgroundColor: "#ffffff", color: "#222" }}>
-        <Toolbar sx={{ minHeight: "60px !important" }}>
-          <IconButton edge="start" onClick={onBack}>
+      {/* Header - white background */}
+      <AppBar position="static" elevation={0} sx={{ backgroundColor: "#ffffff", borderBottom: '1px solid #e0e0e0' }}>
+        <Toolbar sx={{ minHeight: "28px !important", px: 2, py: 0.5 }}>
+          <IconButton edge="start" onClick={onBack} sx={{ color: '#333', mr: 1 }}>
             <ArrowBackIosNewOutlinedIcon />
           </IconButton>
-          <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 16 }}>
-            IR Unreserved Ticketing
-          </Typography>
-          <Box sx={{ flexGrow: 1 }} />
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flex: 1, justifyContent: 'center', ml: -5 }}>
+            <Box sx={{ 
+              width: 24, 
+              height: 24, 
+              backgroundColor: '#ff6b35', 
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <Typography sx={{ fontSize: 10, color: 'white', fontWeight: 700 }}>
+                IR
+              </Typography>
+            </Box>
+            <Typography variant="h6" sx={{ 
+              fontWeight: 400, 
+              fontSize: 16, 
+              color: '#333' 
+            }}>
+              IR Unreserved Ticketing
+            </Typography>
+          </Box>
+          <Box sx={{ 
+            width: 20, 
+            height: 20, 
+            backgroundColor: '#ff6b35', 
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}>
+            <Typography sx={{ fontSize: 8, color: 'white', fontWeight: 700 }}>
+              IR
+            </Typography>
+          </Box>
         </Toolbar>
       </AppBar>
 
       {/* Ticket Body */}
-      <Box sx={{ display: "flex", justifyContent: "center", padding: 2 }}>
+      <Box sx={{ display: "flex", justifyContent: "center", px: 1.5, pt: 0, pb: 0.5, mt: 0 }}>
         <Paper
-          elevation={3}
+          elevation={5}
           sx={{
             width: "100%",
-            maxWidth: 420,
-            borderRadius: 2,
+            maxWidth: 400,
+            borderRadius: 3,
             overflow: "hidden",
-            backgroundColor: "#D8F3DC", // light mint like real UTS
-            border: "1px solid #cde9cf",
+            backgroundColor: "#b8e6c1",
+            border: "1px solid #a5d6ad",
+            boxShadow: '0 10px 30px rgba(0,0,0,0.25), 0 6px 12px rgba(0,0,0,0.18)',
           }}
         >
-          {/* Top Bar inside card */}
-          <Box sx={{ padding: 1.5, paddingBottom: 0.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography sx={{ fontWeight: 700, fontSize: 12 }}>HAPPY JOURNEY</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 12 }}>JOURNEY</Typography>
-              <Typography sx={{ fontSize: 12 }}>{formatDate(journeyDate)}</Typography>
-            </Stack>
-            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 0.5 }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{formatCurrency(ticket.fare)}</Typography>
-              <Typography sx={{ fontSize: 12 }}>UTS No: {ticket.id}</Typography>
-            </Stack>
-          </Box>
+          {/* Ticket Header */}
+          <TicketHeader 
+            fare={ticket.fare}
+            ticketId={ticket.id}
+            journeyDate={journeyDate}
+            pnr={ticket.pnr}
+          />
 
-          <Divider sx={{ borderColor: "#cde9cf" }} />
+          <Divider sx={{ borderColor: "#a5d6ad", mx: 2 }} />
 
-          {/* From / To details */}
-          <Box sx={{ p: 1.5 }}>
-            <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
-              <Avatar sx={{ bgcolor: "#8e24aa", width: 28, height: 28, fontSize: 14 }}>S</Avatar>
-              <Box sx={{ flex: 1 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: 12 }}>{ticket.from}</Typography>
-                <Typography sx={{ fontSize: 11, color: "#333" }}>{ticket.fromCode}</Typography>
-              </Box>
-            </Stack>
+          {/* Station Information */}
+          <StationInfo 
+            fromStation={ticket.from}
+            fromCode={ticket.fromCode}
+            toStation={ticket.to}
+            toCode={ticket.toCode}
+          />
 
-            <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
-              <Avatar sx={{ bgcolor: "#6a1b9a", width: 28, height: 28, fontSize: 14 }}>D</Avatar>
-              <Box sx={{ flex: 1 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: 12 }}>{ticket.to}</Typography>
-                <Typography sx={{ fontSize: 11, color: "#333" }}>{ticket.toCode}</Typography>
-              </Box>
-            </Stack>
+          {/* Passenger and Class Info */}
+          <PassengerClassInfo 
+            adultCount={ticket.passengerCount}
+            childCount={0}
+            ticketClass={ticket.ticketClass}
+            trainType="AC EMU"
+          />
 
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1} justifyContent="space-between" sx={{ mb: 1 }}>
-              <Typography sx={{ fontSize: 12 }}>Adult: {ticket.passengerCount}  Child: 0</Typography>
-              <Stack direction="row" spacing={2}>
-                <Typography sx={{ fontSize: 12, fontWeight: 700 }}>CLASS: FIRST</Typography>
-                <Typography sx={{ fontSize: 12, fontWeight: 700 }}>TRAIN TYPE: AC EMU</Typography>
-              </Stack>
-            </Stack>
+          <Divider sx={{ borderColor: "#a5d6ad", mx: 2, my: 0.5 }} />
 
-            <Chip label="via" size="small" variant="outlined" sx={{ fontSize: 10, height: 18, borderColor: "#80bfa7", color: "#2e7d32" }} />
+          {/* Ticket Details */}
+          <TicketDetails 
+            bookingDate={bookingDate}
+            distance="4 km"
+            sacCode="996411"
+            gstAmount="Rs.1.46"
+            referenceNumber="R18977"
+            irCode="27AAAGM0289C2ZI"
+          />
 
-            <Box sx={{ mt: 1.5, backgroundColor: "#cfead4", borderRadius: 1, p: 1 }}>
-              <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                <Typography sx={{ fontSize: 11 }}>SAC: 996411</Typography>
-                <Typography sx={{ fontSize: 11 }}>Total GST: Rs. 1.46</Typography>
-              </Stack>
-              <Typography sx={{ fontSize: 11 }}>Journey Should Commence within 1 hour</Typography>
-              <Stack direction="row" justifyContent="space-between" sx={{ mt: 0.5 }}>
-                <Typography sx={{ fontSize: 11 }}>R18977</Typography>
-                <Typography sx={{ fontSize: 11 }}>Distance: 4 km</Typography>
-              </Stack>
-              <Typography sx={{ fontSize: 11, mt: 0.5 }}>
-                Booking Time: {formatDate(bookingDate)} {formatTime(bookingDate)}
-              </Typography>
-            </Box>
-
-            <Typography sx={{ fontSize: 10, color: "#444", mt: 1 }}>
-              It is recommended not to perform factory reset or change your handset whenever you are having valid ticket in the
-              mobile. Click for Changing Handset with Valid Ticket
-            </Typography>
-          </Box>
-
-          {/* Action Buttons inside the card */}
-          <Box sx={{ px: 2, pb: 2 }}>
-            <Stack spacing={1}>
-              <Button
-                variant="contained"
-                startIcon={<QrCode2OutlinedIcon />}
-                sx={{
-                  backgroundColor: "#ff6b35",
-                  borderRadius: 3,
-                  fontWeight: 700,
-                  '&:hover': { backgroundColor: "#e55a2b" },
-                }}
-                onClick={() => console.log("Open QR code:", qrData)}
-              >
-                OPEN QR CODE
-              </Button>
-              <Button variant="contained" sx={{ backgroundColor: "#ff6b35", borderRadius: 3, fontWeight: 700 }}>
-                NEXT TRAINS TO {ticket.to.toUpperCase()}.
-              </Button>
-              <Button variant="contained" sx={{ backgroundColor: "#ff6b35", borderRadius: 3, fontWeight: 700 }}>
-                OK
-              </Button>
-            </Stack>
-          </Box>
+          {/* Action Buttons */}
+          <TicketActions 
+            qrData={qrData}
+            destinationStation={ticket.to}
+          />
         </Paper>
       </Box>
+      
+      {/* Footer Text */}
+      <TicketFooter />
 
-      <Box sx={{ textAlign: "center", pb: 2 }}>
+      {/* Bottom Text */}
+      <Box sx={{ textAlign: "center", pb: 0.5, pt: 0.5 }}>
         <Typography variant="caption" sx={{ fontSize: 10, color: "#777" }}>
           Centre for Railway Information Systems (CRIS)
         </Typography>
